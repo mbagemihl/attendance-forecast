@@ -1,0 +1,50 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-container">
+  <h2>User Preferences</h2>
+  
+  <div class="form-group">
+    <label for="name">Name</label>
+    <select id="name" formControlName="name" aria-describedby="name-error">
+      <option value="" disabled>Select a name</option>
+      @for (name of names(); track name) {
+        <option [value]="name">{{ name }}</option>
+      }
+    </select>
+    @if (form.controls.name.invalid && form.controls.name.touched) {
+      <span id="name-error" class="error-message">Please select a name.</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label class="group-label">Available Days</label>
+    <div class="checkbox-group" formGroupName="days">
+      <div class="checkbox-item">
+        <input type="checkbox" id="monday" formControlName="monday">
+        <label for="monday">Monday</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="tuesday" formControlName="tuesday">
+        <label for="tuesday">Tuesday</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="wednesday" formControlName="wednesday">
+        <label for="wednesday">Wednesday</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="thursday" formControlName="thursday">
+        <label for="thursday">Thursday</label>
+      </div>
+      <div class="checkbox-item">
+        <input type="checkbox" id="friday" formControlName="friday">
+        <label for="friday">Friday</label>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="isSubmitting()" class="submit-btn">
+    @if (isSubmitting()) {
+      <span class="spinner"></span> Submitting...
+    } @else {
+      Submit Preferences
+    }
+  </button>
+</form>
